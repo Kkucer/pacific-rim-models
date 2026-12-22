@@ -1,0 +1,5 @@
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #101414; }
+body { margin: 0; background: #101414; color: #eee9dd; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+button { font: inherit; }
+::selection { background: #b84331; color: #fff; }
