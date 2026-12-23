@@ -77,7 +77,7 @@ export function buildJaeger(stance:Stance='警戒'){
     const o=disc(p,start.addScaledVector(delta,.5).toArray(),r,delta.length(),m,'y',12,r2);
     o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());return o;
   }
-  function actuator(p:Parent,a:XYZ,b:XYZ,r:number,m=steel,rod=brass,pinAxis?:T.Vector3,barrelLength?:number){
+  function actuator(p:Parent,a:XYZ,b:XYZ,r:number,m=steel,rod=brass,pinAxis?:T.Vector3,barrelLength?:number,stages:1|2=1){
     // All dimensions are measured along the common line between the two pins.
     const frame=group(p,'Hydraulic cylinder',a);
     const axis=new T.Vector3(...b).sub(new T.Vector3(...a)),l=axis.length();
@@ -87,14 +87,24 @@ export function buildJaeger(stance:Stance='警戒'){
       frame.setRotationFromMatrix(new T.Matrix4().makeBasis(x,axis,new T.Vector3().crossVectors(x,axis)));
     }else frame.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis);
     const body=barrelLength??.546*l;
-    const rodStart=body-.10*l;
     if(body>=l)throw new Error('Hydraulic cylinder has no remaining extension');
     disc(frame,[0,body/2,0],r*.86,body,m,'y',20,r);
-    disc(frame,[0,(rodStart+l)/2,0],r*.575,l-rodStart,rod,'y',20);
+    if(stages===2){
+      // Split the travel between two nested, fixed-length tubes. Leave the
+      // lower eye exposed even when the knee is at maximum flexion.
+      const eye=r*1.07,travel=(l-eye-body)/2,sleeve=body-eye;
+      if(travel<=0||travel>=sleeve)throw new Error('Knee actuator outside its stroke');
+      disc(frame,[0,body+travel-sleeve/2,0],r*.767,sleeve,steel,'y',24);
+      disc(frame,[0,body+travel,0],r*.852,.018,black,'y',24);
+      disc(frame,[0,l-body/2,0],r*.54,body,rod,'y',24);
+    }else{
+      const rodStart=body-.10*l;
+      disc(frame,[0,(rodStart+l)/2,0],r*.575,l-rodStart,rod,'y',20);
+    }
     for(const h of [.18*body,.355*body,.90*body,body]){
       disc(frame,[0,h,0],r*1.014,.027*l,h===body?brass:iron,'y',16);
     }
-    for(const t of [.65,.82])disc(frame,[0,body+(l-body)*t,0],r*.73,.027*l,iron,'y',16);
+    if(stages===1)for(const t of [.65,.82])disc(frame,[0,body+(l-body)*t,0],r*.73,.027*l,iron,'y',16);
     for(const h of [0,l]){
       disc(frame,[0,h,0],r*1.07,r*1.34,iron,'z',16);
       for(const side of [-1,1]){
@@ -896,15 +906,26 @@ export function buildJaeger(stance:Stance='警戒'){
         beam(ham,[k*.156,y,.271],[k*.178,y*.932,.079],.084,iron);
       }
     }
-    actuator(ham,[0,.39,.321],[0,-.542,.312],.126,black,nozzleLip,lateralAxis);
-    for(let k=0;k<4;k++)ring(ham,[0,.266-k*.066,.33],.119,.016,heatSteel,'y');
+    // Both saddles are on the femur: this is a fixed pressure reservoir, not
+    // a third piston with two immobile eyes.
+    const tank=group(ham,'Knee accumulator',[0,-.071,.319]);
+    disc(tank,[0,0,0],.134,.752,iron,'y');
+    for(const end of [-1,1]){
+      orb(tank,[0,end*.374,0],[.133,.092,.133],heatSteel);
+      disc(tank,[0,end*.302,0],.148,.068,black,'y');
+      ring(tank,[0,end*.302,0],.147,.009,steel,'y');
+    }
+    for(let j=0;j<5;j++)ring(tank,[0,.21-j*.047,0],.134,.009,heatSteel,'y');
+    const manifold=group(tank,'Distribution block',[0,-.123,.108]);
+    box(manifold,[0,0,0],[.224,.156,.103],black,.013);
+    box(manifold,[0,0,.054],[.142,.098,.026],iron,.006);
+    for(const k of [-1,1])disc(manifold,[0,k*.026,.07],.017,.013,pewter,'z',6);
     for(const k of [-1,1]){
-      const link=group(ham,'Offset knee tie');link.scale.x=k;
-      beam(link,[.196,.402,.31],[.269,-.123,.364],.058,steel,.077);
-      beam(link,[.269,-.123,.364],[.173,-.549,.296],.043,iron,.072);
-      disc(link,[.26,-.12,.396],.096,.067,black);ring(link,[.26,-.12,.437],.076,.013,pewter);
-      disc(link,[.26,-.12,.441],.041,.036,steel,'z',6);
-      cable(link,[[.191,.4,.247],[.294,.174,.355],[.329,-.018,.33],[.283,-.371,.349],[.181,-.545,.312]],.026,black);
+      const link=group(ham,'Return guide');link.scale.x=k;
+      beam(link,[.196,.39,.31],[.181,-.542,.282],.044,steel);
+      disc(link,[.193,.145,.347],.068,.074,black);ring(link,[.193,.145,.387],.053,.009,pewter);
+      disc(link,[.193,.145,.391],.029,.025,steel,'z',6);
+      cable(link,[[.191,.39,.247],[.249,.174,.313],[.212,.017,.324],[.195,-.37,.294],[.181,-.542,.312]],.022,black);
     }
     for(let i=-1;i<=1;i++)disc(leg,[kneePin[0]+i*.087,kneePin[1],kneePin[2]],.309,.042,black,'x',20);
     poweredPivot(leg,kneePin,lateralAxis,.283);
@@ -913,8 +934,7 @@ export function buildJaeger(stance:Stance='警戒'){
     disc(shin,[0,0,0],.241,1.578,iron,'y');
     shell(shin,[0,0,-.141],ruby,[[-.513,.211,.268],[-.228,.324,.368],[.16,.402,.431,-.079],[.437,.357,.427],[.52,.319,.318]]);
     for(const a of [-1,1]){
-      beam(shin,[a*.192,-.836,-.176],[a*.309,.415,-.314],.059,steel);
-      beam(shin,[a*.26,-.144,-.248],[a*.326,.399,-.314],.094,iron);
+      beam(shin,[a*.136,-.605,-.142],[a*.193,.48,-.291],.053,steel);
       cable(shin,[[a*.164,-.689,.184],[a*.267,-.171,.22],[a*.313,.312,.212],[a*.175,.694,.022]],.038,black);
     }
     // Rear drive cassette replaces the exposed crosswise bars with a closed
@@ -977,8 +997,14 @@ export function buildJaeger(stance:Stance='警戒'){
     for(const a of [-1,1]){
       beam(greave,[a*.147,.317,.042],[a*.105,-.207,.042],.018,steel);
       for(let i=0;i<3;i++)disc(greave,[a*.112,.132+i*.065,.041],.018,.022,iron,'z',6);
-      beam(shin,[a*.251,-.363,-.04],[a*.398,.271,-.092],.067,iron);
-      beam(shin,[a*.251,-.364,-.041],[a*.302,-.091,-.065],.07,ruby);
+      // Run the return web between the two swing bearings, outside the calf skin.
+      const web=group(shin,'Calf bearing web',[a*.346,0,0]);web.rotation.y=pi/2;
+      plate(web,[0,0,0],[[.321,.541],[.205,.365],[.181,.154],[.241,-.24],[.34,-.62],[.444,-.622],[.41,-.306],[.45,.169],[.466,.504]],.067,iron,.011);
+      plate(web,[0,0,a*.045],[[.323,.391],[.245,.301],[.223,.14],[.278,-.21],[.367,-.46],[.354,-.168],[.403,.248]],.024,ruby,.007);
+      for(const [z,y] of [[.309,.287],[.32,.147],[.331,-.156]]){
+        disc(web,[z,y,a*.063],.026,.014,black,'z',12);
+        disc(web,[z,y,a*.073],.015,.012,pewter,'z',6);
+      }
     }
     for(let i=0;i<3;i++)box(greave,[0,-.168-i*.042,.04],[.159-i*.02,.016,.031],black,.004);
     const boot=group(leg,'Ankle',[1.05,-.418,-.027]);boot.rotation.y=s<0?.54:.185;
@@ -1079,21 +1105,97 @@ export function buildJaeger(stance:Stance='警戒'){
     boot.updateMatrix();
     const moved=(m:T.Matrix4,v:XYZ)=>new T.Vector3(...v).applyMatrix4(m).toArray();
     const kneeAxis=lateralAxis.clone().transformDirection(hip);
-    // The two knee cylinders bridge the thigh and shin and retain a fixed barrel length.
+    // The fixed race and the rotating follower use the same knee centre.
+    // Local X is aft and local Y is up on both sides of the joint.
+    for(const side of [-1,1]){
+      const race=group(leg,'Knee sector rail',kneePin),shoe=group(leg,'Shin output carrier',kneePin);
+      for(const part of [race,shoe]){
+        part.rotation.y=pi/2;part.scale.z=side;
+        part.applyMatrix4(part===race?hip:calf);
+      }
+      function sector(p:Parent,inner:number,outer:number,from:number,to:number,z:number,d:number,m:Mat){
+        const pts:UV[]=[],steps=Math.ceil((to-from)*16);
+        for(const radius of [inner,outer])for(let j=0;j<=steps;j++){
+          const a=from+(to-from)*(radius===inner?j:steps-j)/steps;
+          pts.push([radius*Math.cos(a),radius*Math.sin(a)]);
+        }
+        plate(p,[0,0,z],pts,d,m,.003);
+      }
+      sector(race,.149,.248,-1.77,-.28,.285,.039,iron);
+      sector(race,.169,.222,-1.67,-.38,.308,.008,black);
+      sector(race,.18,.211,-1.61,-.44,.315,.008,steel);
+      for(const a of [-1.69,-.36])disc(race,[.196*Math.cos(a),.196*Math.sin(a),.321],.018,.024,pewter,'z',6);
+      // This tongue follows the shin through the slot; its stop faces stay
+      // inside the ends of the arc at both flexion limits.
+      sector(shoe,.182,.209,-1.32,-1.065,.334,.017,brass);
+      sector(shoe,.153,.237,-1.37,-1.015,.355,.025,ruby);
+      const crank=group(shoe,'Follower arm');crank.rotation.z=-1.1925;
+      plate(crank,[0,0,.359],[[.059,-.036],[.184,-.03],[.207,-.018],[.207,.018],[.184,.03],[.059,.036]],.026,iron,.004);
+      disc(crank,[.191,0,.377],.024,.016,steel,'z',12);
+      disc(crank,[.191,0,.388],.012,.011,black,'z',6);
+      disc(shoe,[0,0,.34],.102,.036,iron,'z',32);
+      ring(shoe,[0,0,.361],.087,.007,pewter);
+      disc(shoe,[0,0,.365],.059,.025,black,'z',12);
+      disc(shoe,[0,0,.382],.042,.016,steel,'z',6);
+      disc(shoe,[0,0,.393],.022,.009,iron,'z',6);
+      for(let j=0;j<5;j++){
+        const a=.23+j*tau/10;
+        disc(race,[.21*Math.cos(a),.21*Math.sin(a),.282],.018,.026,black,'z',6);
+      }
+    }
+    // Both cheeks of each clevis are rigid with the parent link. In the side
+    // plane the pin is the origin, -u points into the leg, and +v follows the seat.
+    function clevis(matrix:T.Matrix4,pin:XYZ,location:'thigh'|'calf'|'ankle'){
+      const seat=group(leg,`${location} cylinder fork`,pin);
+      seat.rotation.y=pi/2;
+      seat.rotation.z=location==='thigh'?-.55:location==='calf'?.49:-.85;
+      seat.scale.y=location==='calf'?-1:1;
+      seat.applyMatrix4(matrix);
+      const depth=location==='calf'?.265:.173;
+      const cheek=[[.038,.049],[.061,.016],[.058,-.025],[.024,-.057],[-.037,-.061],[-depth,-.033],[-depth,.108],[-.113,.101]];
+      box(seat,[-depth+.034,.038,0],[.075,.138,.171],iron,.014);
+      disc(seat,[0,0,0],.034,.199,steel);
+      for(const side of [-1,1]){
+        plate(seat,[0,0,side*.071],cheek,.03,iron,.006);
+        plate(seat,[-.001,0,side*.093],[[-.068,.057],[-.088,.004],[-depth+.014,-.017],[-depth+.014,.087],[-.127,.079]],.012,ruby,.004);
+        disc(seat,[-depth+.043,.039,side*.103],.022,.012,black,'z',12);
+        disc(seat,[-depth+.043,.039,side*.113],.013,.011,steel,'z',6);
+        disc(seat,[0,0,side*.095],.048,.016,black,'z',24);
+        ring(seat,[0,0,side*.104],.039,.005,pewter);
+        disc(seat,[0,0,side*.108],.025,.015,brass,'z',12);
+        disc(seat,[0,0,side*.118],.014,.009,iron,'z',6);
+      }
+      return seat.position.toArray();
+    }
+    // Offset the paired seats with the rake of the thigh and the calf crown.
+    // Equal X coordinates keep each cylinder in its own plane of knee flexion.
+    const feeds=group(leg,'Knee hydraulic feeds');
+    manifold.updateWorldMatrix(true,false);
+    const toLeg=leg.matrixWorld.clone().invert().multiply(manifold.matrixWorld);
     for(const k of [-1,1]){
-      const x=kneePin[0]+k*.21;
-      const upper:XYZ=[x,1.97,-.32],lower:XYZ=[x,1.16,-.46];
-      const a=moved(hip,upper),b=moved(calf,lower);
-      beam(leg,moved(hip,[x,1.97,-.10]),a,.063,iron);
-      beam(leg,moved(calf,[x,1.16,-.25]),b,.067,iron);
-      actuator(leg,a,b,.063,iron,nozzleLip,kneeAxis,.36);
-      orb(leg,a,[.056,.056,.056],steel);orb(leg,b,[.056,.056,.056],steel);
+      const x=kneePin[0]-.054+k*.249;
+      const a=clevis(hip,[x,2.207+k*.052,-.199],'thigh');
+      const b=clevis(calf,[x,1.59+k*.034,-.365],'calf');
+      actuator(leg,a,b,.054,iron,nozzleLip,kneeAxis,.27,2);
+      // Pick up the swivelling inlet on the barrel itself. The flexible loop
+      // ends at a crimp on each side, clear of the polished sliding tube.
+      const inlet=new T.Vector3(...a);
+      const axis=new T.Vector3(...b).sub(inlet).normalize();
+      inlet.addScaledVector(axis,.155);
+      const aft=new T.Vector3().crossVectors(kneeAxis,axis).normalize();
+      const port=(r:number)=>inlet.clone().addScaledVector(aft,r).toArray();
+      const outlet=(r:number)=>moved(toLeg,[-k*.078,0,r]);
+      beam(feeds,outlet(.032),outlet(.134),.032,brass);
+      beam(feeds,outlet(.086),outlet(.114),.038,steel);
+      beam(feeds,port(.042),port(.093),.025,steel);
+      beam(feeds,port(.067),port(.082),.03,brass);
+      const bend=inlet.clone().addScaledVector(aft,.151).addScaledVector(kneeAxis,-k*.084);
+      cable(feeds,[outlet(.118),outlet(.192),bend.toArray(),port(.128),port(.087)],.017,black);
     }
     // The ankle cylinders span the calf and the independently level foot, with spherical rod ends.
     for(const k of [-1,1]){
-      const a=moved(calf,[anklePin[0]+k*.205,.73,-.43]);
+      const a=clevis(calf,[anklePin[0]+k*.205,.73,-.43],'ankle');
       const b=moved(boot.matrix,[k*.225,.30,-.28]);
-      beam(leg,moved(calf,[anklePin[0]+k*.205,.73,-.24]),a,.054,iron);
       actuator(leg,a,b,.049,iron,steel,lateralAxis.clone().transformDirection(calf),.24);
       orb(leg,a,[.05,.05,.05],steel);orb(leg,b,[.05,.05,.05],steel);
     }

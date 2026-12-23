@@ -250,6 +250,10 @@ export function CrimsonTyphoon() {
       };draw(0);setReady(true);
       if(location.hash==='#rear')view.current('喷气背包');
       if(location.hash==='#feet')view.current('足部');
+      if(location.hash==='#knees'){
+        view.current('膝后');isolate.current(true);
+        azimuth+=.9;aim();
+      }
       if(location.hash==='#hands')view.current('右手圆盘');
     }catch(e){console.error('Jaeger scene failed to initialize',e);setError(true)}}
     void init();

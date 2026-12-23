@@ -1,17 +1,16 @@
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
-import { readFile, writeFile, copyFile, mkdir, stat } from "node:fs/promises";
-import { homedir } from "node:os";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { pathToFileURL } from 'node:url';
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { sheets, survey } from './sheets.mjs';
 
-const outDir = homedir()+"/Desktop/暴风赤红建模/";
 const entry = await build({stdin:{contents:`import {createRoot} from "react-dom/client"; import {JaegerArchive} from "./components/jaeger-archive"; createRoot(document.getElementById("root")).render(<JaegerArchive/>);`,loader:"tsx",resolveDir:process.cwd()},jsx:"automatic",bundle:true,write:false,minify:true,format:"iife",define:{"process.env.NODE_ENV":"\"production\""}});
-const [globalCSS, styles, quay] = await Promise.all([readFile("app/globals.css","utf8"),readFile("components/crimson-typhoon/crimson-typhoon.css","utf8"),readFile('components/crimson-typhoon/quay.webp')]);
-const storm=await readFile('components/crimson-typhoon/storm.webp');
-const componentCSS=styles.replaceAll('./quay.webp',`data:image/webp;base64,${quay.toString('base64')}`).replaceAll('./storm.webp',`data:image/webp;base64,${storm.toString('base64')}`);
+const [globalCSS, styles] = await Promise.all([readFile("app/globals.css","utf8"),readFile("components/crimson-typhoon/crimson-typhoon.css","utf8")]);
+const images=new Set(styles.match(/\.\/[\w-]+\.webp/g));
+const embedded=new Map(await Promise.all([...images].map(async path=>[path,await readFile(`components/crimson-typhoon/${path}`,'base64')])));
+const componentCSS=styles.replace(/\.\/[\w-]+\.webp/g,path=>`data:image/webp;base64,${embedded.get(path)}`);
 const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101414"><title>PPDC 机体档案 | 暴风赤红与危险流浪者</title><style>${globalCSS}\n${componentCSS}</style></head><body><div id="root"></div><script>${entry.outputFiles[0].text.replace(/<\/script/gi,"<\\/script")}</script></body></html>`;
 if(process.argv.includes('--web-only')){
   await writeFile('暴风赤红.html',html);
@@ -144,7 +143,7 @@ try {
  console.log('Solo export retains every mesh:',soloJSON.meshes.length===json.meshes.length);
  await page.getByRole('button',{name:'重置视角'}).click();
  assert.equal(await page.getByRole('button',{name:'全身',exact:true}).getAttribute('aria-pressed'),'true');
- const sheetFiles=await sheets(page,'shots');
+ await sheets(page,'shots');
  await page.setViewportSize({width:1440,height:900});
  await page.getByRole('button',{name:'迎战',exact:true}).click();
  await page.waitForSelector('button[aria-pressed=true]:text-is("迎战")');
@@ -163,15 +162,7 @@ try {
   assert.equal(result.overflow,0); assert.ok(result.ready); console.log(result); if(width===390)await page.screenshot({path:"shots/手机预览.png",fullPage:true});
  }
  assert.equal(errors.length,0,errors.join("\n"));console.log("Offline Chrome passed without runtime errors.");
- if(process.argv.includes("--preview"))process.exitCode=0;else {
- const files=[["scripts/build-offline.mjs","scripts/build-offline.mjs"],["scripts/harbour.py","scripts/harbour.py"],...labels.map(n=>[`shots/${n}.png`,`${n}.png`]),["暴风赤红.html","暴风赤红.html"],[asset,asset],["shots/机甲预览.png","机甲预览.png"],["shots/手机预览.png","手机预览.png"],["README.md","README.md"],...["package.json","package-lock.json"].map(f=>[f,f]),...["crimson-typhoon.tsx","crimson-typhoon.css","model.ts","quay.webp"].flatMap(f=>[[`components/crimson-typhoon/${f}`,`components/crimson-typhoon/${f}`],[`components/crimson-typhoon/${f}`,f]])];
- files.push([combat,combat],['scripts/sheets.mjs','scripts/sheets.mjs'],['components/crimson-typhoon/storm.webp','components/crimson-typhoon/storm.webp'],['components/crimson-typhoon/storm.webp','storm.webp'],...[...sheetFiles,'分部检查.jpg','迎战.png','黄昏.png'].map(name=>[`shots/${name}`,name]));
- files.push(['shots/喷口正后方.png','喷口正后方.png'],['scripts/proportions.py','scripts/proportions.py'],...['左肩','左手三爪','右手圆盘','足部'].map(n=>[`shots/迎战${n}.png`,`迎战${n}.png`]));
- for (const file of ['app/page.tsx','components/jaeger-archive.tsx','components/gipsy-danger-viewer.tsx','components/gipsy-danger-model.ts','scripts/import-gipsy.py','scripts/capture-gipsy.cpp','public/models/gipsy-danger.glb']) files.push([file,file]);
- await mkdir(outDir+'public/models',{recursive:true});
- await mkdir(outDir+"scripts",{recursive:true});await mkdir(outDir+"components/crimson-typhoon",{recursive:true});
- for(const [from,to] of files){if(process.cwd()+"/"+from!==outDir+to)await copyFile(from,outDir+to);assert.ok((await stat(outDir+to)).size>0)}
- console.log(`Copied ${files.length} current source/build files to the Desktop project.`);
- const url=pathToFileURL(outDir+'暴风赤红.html');url.hash='hands';
- execFileSync('open',['-a','Google Chrome',url.href]); console.log('Opened wrist detail in Chrome:',url.href);
+ if(!process.argv.includes('--preview')){
+  const url=pathToFileURL('暴风赤红.html');
+  execFileSync('open',['-a','Google Chrome',url.href]);
 }} finally {await browser.close()}
