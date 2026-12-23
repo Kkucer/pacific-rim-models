@@ -1,62 +1,14 @@
-# 暴风赤红 · 香港防线
+# 环太平洋 · 机甲档案 | Pacific Rim Jaeger Archive
 
-双击 `暴风赤红.html` 可离线查看。机体默认静止。拖动环视，滚轮或双指缩放。键盘聚焦模型后可用方向键、加减键和 Home。网页可启动转台、全屏和导出机体。
+离线浏览两台机甲的 3D 模型，拖动环视，切换姿势与光影。<br>
+Explore both Jaegers offline in 3D. Drag to orbit, switch poses, and change the lighting.
 
-双击 `危险流浪者.html` 可直接打开 Mark III 整机。它是同目录 `暴风赤红.html#gipsy` 的快捷入口，移动时请将两个文件放在一起，或解压 [双场景离线版](危险流浪者-双场景离线版.zip) 后打开。默认「出战」搭配海岸晨曦。每种姿势有 18 个机位，可切换港口雨夜和结构检视。点击「对照上一版整机」切回旧版，或点击「暴风赤红」切换机甲。离线主页面内嵌代码、模型和背景。
+**[下载离线版 · Download ZIP](https://github.com/Kkucer/pacific-rim-models/raw/refs/heads/main/危险流浪者-双场景离线版.zip)**　·　[建模笔记 · Model notes (中文)](MODEL_NOTES.md)
 
-## 危险流浪者
+| 危险流浪者 · Gipsy Danger | 暴风赤红 · Crimson Typhoon |
+| :---: | :---: |
+| ![危险流浪者出战 · Gipsy Danger in combat](shots/gallery/gipsy-combat.jpg) | ![暴风赤红迎战 · Crimson Typhoon in combat](shots/gallery/crimson-combat.jpg) |
+| ![危险流浪者警戒 · Gipsy Danger on guard](shots/gallery/gipsy-guard.jpg) | ![暴风赤红警戒 · Crimson Typhoon on guard](shots/gallery/crimson-guard.jpg) |
 
-[小腹与电爪同机位对照](shots/mark-iii/小腹与电爪同机位对照.jpg)（左为修改前，右为修改后）。在「腰胯」近景从斜下方看中央护板与大腿液压缸之间的连接；在「电击炮」近景转到侧面看双导轨伸出炮口的长度。另见 [两种姿势的腰胯](shots/mark-iii/两种姿势腰胯实渲.jpg) 和 [晨曦与雨夜的放电效果](shots/mark-iii/双炮出战与炮口细节.jpg)。
-
-「出战 → 电击炮」：前臂直接接入炮体。每门炮有三组放电爪，两组位于炮口斜上方，一组位于下方。每组共用一个支架，末端分成两条平行导轨。点击「双炮放电」让分叉电弧沿六个触点跳动，点击「停止放电」恢复静态预览。转到侧面可看支架、回程缸和铜排。见 [电爪正侧面对照](shots/mark-iii/电爪正侧面对照.jpg) 和 [放电近景](shots/mark-iii/三爪放电.png)。
-
-「警戒 → 手部」：右掌包住左拳，掌垫、拇指与四个指尖分别贴合。见 [俯视、斜侧面与仰视对照](shots/mark-iii/抱拳三角度对照.jpg)。在「手部」和「电击炮」近景切换姿势，镜头会自动对准对应部件。
-
-两种姿势共用臂长和腿长。带 34 编号的前甲在抱拳时向前翻转，出战时肩罩外缘抬起让出上臂空间。「全身」使用与暴风赤红相同的 31° 视场角。「仰视」从近地面拍摄，鼠标拖动、方向键和缩放都受地面高度限制。
-
-用「出战 → 结构检视」检查细节：
-
-- 「头盔」「驾驶舱」可看镀金曲面、折角眉沿和环形承口，见 [面罩修改前后](shots/mark-iii/镀金面罩对照.jpg) 和 [头舱参考对照](shots/mark-iii/头舱参考对照.jpg)。拖动模型时面罩会反射环境灯光。头舱下部为独立圆台，沿胸腔轴线向下插入，承口内沿有 12 个锁止件。页面显示落座状态，三个装配位置见 [头舱落座图](shots/mark-iii/头舱落座.jpg)。
-- 「反应堆」可看锁骨安装座、沿堆圈切出的弧形胸甲、分层叶片、导热铜边与点火环，见 [反应堆修改前后](shots/mark-iii/反应堆修改前后.jpg)。「肩部」「前臂」可看下包式肩罩、双片上臂套甲、红边护板和内侧传动件，见 [肩线对照](shots/mark-iii/肩罩修改前后.jpg)。
-- 「背部」可看三片前倾薄钢板、肩胛支架、七节机械脊柱和两侧短铜色散热口。
-- 「腰胯」可看三层腹甲和 V 形承重框。下腹中央护板向两侧包住髋座，斜向百叶嵌在上下两片侧甲之间，见 [小腹修改前后](shots/mark-iii/小腹修改前后.jpg)。「腿部」可看大腿双液压缸、分体膝甲和小腿折板。「膝后传动」可看横轴、回程双杆和红边护罩。「足弓」从侧面看前掌、后跟护板和跨接踝轴的承重梁。
-
-「出战 → 港口雨夜 → 反应堆」从低机位看整片胸甲，见 [电影与两版模型对照](shots/mark-iii/电影胸甲对照.jpg)。首图来自 [Collider 刊载的电影画面](https://static0.colliderimages.com/wordpress/wp-content/uploads/2024/04/pacific-rim-gipsy-danger.jpg)，下方两张为同一机位预设的上一版和新版离线截图。另参考 [ILM 的《环太平洋》页面](https://www.ilm.com/vfx/pacific-rim/)。
-
-「警戒 → 电影近景」可同时查看合拳、面罩和反应堆。切到「出战」会同时取景左右两门电击炮，见 [警戒与出战实渲](shots/mark-iii/警戒与出战实渲.jpg)。支持浮点渲染的设备上会按深度计算遮蔽，并在海岸晨曦、港口雨夜中对高亮像素做光晕扩散。
-
-「场景」可以直接切换海岸晨曦和港口雨夜，保留当前姿势与相机。晨曦以低角度暖色侧光照亮钢板；雨夜使用冷色天光、红色码头反光、沿装甲流下的水痕和镜前雨丝。两套反射环境按材质粗糙度过滤，水雾跟随脚部接地点。见 [双场景实渲](shots/mark-iii/双场景实渲.jpg)。用 `python3 scripts/danger-scenes.py` 可重建两张场景底图；首次运行会下载 Poly Haven 的 CC0 全景素材 [Umhlanga Sunrise](https://polyhaven.com/a/umhlanga_sunrise) 和 [Shanghai Bund](https://polyhaven.com/a/shanghai_bund)，雨夜还使用了项目内的 `storm.webp`。查看离线模型无需联网。
-
-造型参考 [Good Smile 的 PLAMAX JG-02 图片](https://www.goodsmile.com/en/product/3700)。三列对照从左到右为实物照片、按图调整前、调整后：[整机](shots/mark-iii/PLAMAX对照.jpg) · [胸甲与前臂](shots/mark-iii/胸甲与前臂对照.jpg) · [腰背与腿部](shots/mark-iii/腰背与腿部对照.jpg)。本轮最初的离线截图与当前版本见 [整机修改前后](shots/mark-iii/整机修改前后.jpg) 和 [局部修改前后](shots/mark-iii/装甲细节修改前后.jpg)。
-
-钢甲分别控制漆面颜色、粗糙度和凹凸，磨损沿折边分布。雨夜增加水膜反光，见 [晨曦和雨夜材质对照](shots/mark-iii/钢甲材质同机位对照.jpg)。
-
-危险流浪者的整机网格位于 `components/gipsy-danger-model.ts`，电击炮位于 `components/gipsy-plasma.ts`，曲面和材质工具位于 `components/gipsy-fabrication.ts`。`node scripts/check-danger-rig.mjs` 检查两种姿势下小腹侧甲、内壳与大腿的间距，抱拳六处贴合，双炮电爪数量、导轨间隙及炮体与躯干、腿部的相交情况。运行 `node scripts/build-offline.mjs --web-only`，然后 `node scripts/inspect-danger.mjs`，可离线检查两种姿势、机位、放电与复位。旧版整机 `components/gipsy-legacy.ts` 和独立头舱 `components/gipsy-conn-pod.ts` 分别用 `#gipsy-previous`、`#conn-pod` 访问。更早的 `public/models/gipsy-danger.glb` 由 [openGLGipsyDanger](https://github.com/wushuartgaro/openGLGipsyDanger) 的 OpenGL 绘制代码转换，保留作对照。
-
-## 暴风赤红
-
-右上角「警戒」是自然垂臂的站姿，「迎战」为双膝屈曲、右后臂上举、右前臂斜向机体正前方探出、左重臂屈肘前探的姿势。两只右手圆盘转向前方，前侧圆盘略向前下方倾斜，六片镰形刀刃各自转过 90°，沿圆盘切向展开。两者都可旋转和导出。切换时回到全身视角。画面右上可切换「雨夜」和「黄昏」两套港口环境与照明。
-
-驾驶舱以固定在胸甲内的两侧基座为支点，由独立升降连杆、液压撑杆和上部承载轭架托起，驾驶舱俯仰轴与面颊销同轴，支撑件增加了导向滑块、行程挡块、分配阀和软管接头。
-
-右臂六刀和左臂三爪均采用带机械加工纹理的锻钢刀背、分体式切削刃和螺栓固定夹板。六刀经径向翻转轴和俯仰关节完成警戒/迎战的形态切换，左侧三爪由卡盘、双侧连杆及液压推杆驱动。
-
-大腿以钢制箱梁和纵向加强槽梁连接髋膝轴，外前方为带散热开孔的独立折弯钢板，内侧为带边框的检修窗口，可见传动轴、导轨和管路，后方保留可检视的膝关节回程机构。
-
-关节结构按同一套安装点生成。双臂肩架的偏心轴与马达输出轴对齐，肘部马达轴垂直于上下臂的弯折平面；手腕设置转轴，刀片采用径向翻转轴承和俯仰铰链。两种姿态使用相同臂段长度和腿部比例，膝盖绕横轴弯曲，膝后及踝关节的液压缸连接相邻构件，缸筒保持固定长度，通过杆件伸缩适应姿势。迎战重心略微降低，双脚仍贴地。
-
-在「分部检视」中选择「肩架」再点「单独显示」，可看到两条右臂共用的回转盘和两个偏心销。选「左肩」检视左重臂由多片浅折弯装甲板拼装的肩甲、带厚度的板边及接缝、连续向外及后方下弯的上部装甲、外露内侧加强筋、锁扣和独立网状散热板；选「右手圆盘」看两只朝内的六钩机械手；「迎战」时此镜头会同时展示上举和横伸的两只刀盘。选「左手三爪」查看两根主爪和一根对指。选「足部」后点「单独显示」「侧视」检查承重前掌、拱桥与后跟。左胸近景可检查贴合装甲的「暴風赤紅 / CRIMSON TYPHOON」文字。选「喷气背包」可从斜后方看三个主喷口和腰背连杆，向上旋转可见旁通口。按「全身」恢复。单独显示只影响相机，导出的模型始终包含全部总成。
-
-`分部检查.jpg` 含 12 个部位的正、侧、后三视图。`前后对比.jpg` 左侧为上版、右侧为当前版本。各部位同名 PNG 展示其安装到整机上的位置。
-
-`crimson-typhoon-mark-iv.glb`（警戒）和 `crimson-typhoon-combat.glb`（迎战）分别包含十个分组。07 为左重臂，08、09 为右肩前后双臂，10 为共用的回转盘。模型自带材质和贴图，港口背景、地面阴影、光晕及雾气仅用于网页展示。`三视图.jpg` 是警戒姿势的三个实际视角。
-
-## 开发
-
-在 `~/Documents/默认项目/兴趣` 工作区内开发和构建。离线网页和两份 GLB 位于项目根目录，截图位于 `shots/`。
-
-在项目根目录执行 `npm ci` 和 `npm run dev`。编辑 `components/crimson-typhoon/` 下的模型、组件和样式文件。`npm run build` 检查 Next.js 构建。`npm run build:offline` 使用本机 Chrome 生成离线版、截图和模型，检查三角面和多种视口，然后打开工作区网页。加 `-- --preview` 可跳过最后的打开操作。
-
-用 `暴风赤红.html#knees` 从侧后方查看双腿。每条腿的两支伸缩缸通过上下叉座连接大腿和小腿，油管从大腿后方的蓄压器接到缸筒。切换「警戒」「迎战」后点「膝后」看伸缩量，点「侧视」可对照膝轴滑块在弧形导轨上的位置。见 [膝后修改对比](shots/膝后机械对比.jpg)（左旧右新，上排警戒，下排迎战）。
-
-`scripts/harbour.py` 用 NumPy 和 Pillow 生成港口背景。离线页已内嵌两张图；只在修改背景时需要重新运行该脚本。`scripts/sheets.mjs` 自动拼接三视图；若工作目录中有 `.workshop/wrist-before/机甲预览.png`，还会生成左右对比图。
+解压后，双击 `危险流浪者.html` 或 `暴风赤红.html`。请将两个文件放在同一目录。<br>
+Extract the ZIP and open either HTML file in your browser. Keep both files in the same folder.
